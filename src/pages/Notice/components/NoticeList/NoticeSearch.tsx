@@ -17,6 +17,7 @@ import type { NoticeSearchRequest } from "../../types/notice";
 
 interface NoticeSearchProps {
 
+
     search: NoticeSearchRequest;
 
     onSearchTypeChange: (
@@ -35,6 +36,7 @@ interface NoticeSearchProps {
 }
 
 const  NoticeSearch =({
+    
     search,
     onSearchTypeChange,
     onKeywordChange,
@@ -101,6 +103,15 @@ const  NoticeSearch =({
                 onChange={(e)=>
                     onKeywordChange(e.target.value)
                 }
+                onKeyDown={(e) => {
+
+                    if (e.key === "Enter") {
+
+                        onSearch();
+
+                    }
+
+                }}
                 placeholder="검색어"
             />
 

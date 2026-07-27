@@ -5,30 +5,72 @@ import {
     CardTitle
 } from "@/components/ui/card";
 
+import { Pagination } from "@/components/Common";
 
-import {Pagination} from "@/components/Common";
 import NoticeSearch from "./NoticeSearch";
 import NoticeRow from "./NoticeRow";
-//import type {Notice,NoticeSearchRequest } from "../../types/notice";
-import useNoticeList from "../../hooks/useNoticeList";//목록 사용자훅
 
+import type {
+    Notice,
+    NoticeSearchRequest
+} from "../../types/notice";
+
+interface Props {
+
+    notices: Notice[];
+
+    totalCount: number;
+
+    keyword: string;
+
+    search: NoticeSearchRequest;
+
+    onSearchTypeChange: (
+        value: NoticeSearchRequest["searchType"]
+    ) => void;
+
+    onKeywordChange: (
+        keyword: string
+    ) => void;
+
+    onSearch: () => void;
+
+    onCreate: () => void;
+
+    onSelect: (
+        notice: Notice
+    ) => void;
+
+    onPageChange: (
+        page: number
+    ) => void;
+
+}
 
 //UI만 담당
+const NoticeList = ({
 
-const NoticeList=() =>{
+    notices,
+
+    totalCount,
+
+    search,
+
+    onSearchTypeChange,
+
+    onKeywordChange,
+
+    onSearch,
+
+    onCreate,
+
+    onSelect,
+
+    onPageChange
+
+}: Props) => {
 
 
-    const {
-       
-        notices,
-        totalCount,
-        search,
-        handleKeywordChange,
-        handleSearchTypeChange,
-        openCreate,
-        handleSearch,
-        handlePageChange
-    } = useNoticeList();
 
 
     return(
@@ -47,17 +89,19 @@ const NoticeList=() =>{
 
             <CardContent className="space-y-4">
 
-               <NoticeSearch
+                <NoticeSearch
+
+                    
 
                     search={search}
 
-                    onSearchTypeChange={handleSearchTypeChange}
+                    onSearchTypeChange={onSearchTypeChange}
 
-                    onKeywordChange={handleKeywordChange}
+                    onKeywordChange={onKeywordChange}
 
-                    onSearch={handleSearch}
+                    onSearch={onSearch}
 
-                    onCreate={openCreate}
+                    onCreate={onCreate}
 
                 />
 
@@ -84,39 +128,45 @@ const NoticeList=() =>{
 
                         </thead>
 
-                       <tbody>
+                        <tbody>
 
-                        {
+                            {
 
-                            notices.map(notice=>(
+                                notices.map(notice => (
 
-                                <NoticeRow
+                                    <NoticeRow
 
-                                    key={notice.id}
+                                        key={notice.id}
 
-                                    notice={notice}
+                                        notice={notice}
 
-                                    onClick={onSelect}
+                                        onClick={onSelect}
 
-                                />
+                                    />
 
-                            ))
+                                ))
 
-                        }
+                            }
 
                         </tbody>
+
 
                     </table>
 
                 </div>
 
 
-                 <Pagination
-                page={search.page}
-                totalCount={totalCount}
-                pageSize={search.size}
-                onPageChange={handlePageChange}
-            />
+                  <Pagination
+
+                    page={search.page}
+
+                    totalCount={totalCount}
+
+                    pageSize={search.size}
+
+                    onPageChange={onPageChange}
+
+                />
 
             </CardContent>
 

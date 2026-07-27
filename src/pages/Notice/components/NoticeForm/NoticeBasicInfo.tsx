@@ -33,9 +33,6 @@ const  NoticeBasicInfo =({
 
 }: Props) =>{
 console.log("NoticeBasicInfo=======>");
-    console.log(form);
-console.log(Object.isFrozen(form));
-console.log(typeof form);
 
     return (
 

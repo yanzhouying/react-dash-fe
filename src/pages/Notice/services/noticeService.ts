@@ -1,8 +1,11 @@
-
+/**
+ * 공지 자체만 관리 
+ * 공지 CRUD
+ */
 import { useAuthStore } from "@/auth/store/authStore";
 
 import { noticeMock} from "../mock/noticeMock";
-import { noticeReadMock} from "../mock/noticeReadMock";
+//import { noticeReadMock} from "../mock/noticeReadMock";
 import type {
 
     Notice,
@@ -21,7 +24,7 @@ const STORAGE_KEY = "NOTICE";
  * LocalStorage에서 공지목록 조회
  * 최초 실행 시 Mock 데이터를 저장한다.
  */
-const loadNotices = (): Notice[] => {
+export const loadNotices = (): Notice[] => {
 
     const saved =
         localStorage.getItem(STORAGE_KEY);
@@ -47,7 +50,7 @@ const loadNotices = (): Notice[] => {
 /**
  * LocalStorage 저장
  */
-const saveNotices = (
+export const saveNotices = (
 
     notices: Notice[]
 
@@ -224,7 +227,7 @@ export const getNotices = async (
 
             ),
 
-        total:
+        totalCount:
 
             list.length
 
@@ -327,98 +330,38 @@ export const deleteNotice = async (
 
 };
 
-//읽음 처리
-export const markAsRead = async (
 
-    noticeId:number,
+export const getTopNotices = async (
 
-    userEmail:string
+    limit = 5
 
-)=>{
+): Promise<Notice[]> => {
 
-    const exist=
+    return loadNotices()
 
-        noticeReadMock.find(
+        .filter(
 
-            x=>
+            notice =>
 
-                x.noticeId===noticeId
+                notice.isNotice
 
                 &&
 
-                x.userEmail===userEmail
+                notice.isActive
 
-        );
+        )
 
-    if(exist){
+        .sort(
 
-        return;
+            (a, b) =>
 
-    }
+                b.id - a.id
 
-    noticeReadMock.push({
+        )
 
-        noticeId,
+        .slice(0, limit);
 
-        userEmail,
-
-        readAt:new Date().toISOString()
-
-    });
-
-}
-
-//읽기여부
-export const isRead = (
-
-    noticeId:number,
-
-    userEmail:string
-
-)=>{
-
-    return noticeReadMock.some(
-
-        x=>
-
-            x.noticeId===noticeId
-
-            &&
-
-            x.userEmail===userEmail
-
-    );
-
-}
-
-//않읽은개수
-export const getUnreadCount=(
-
-    userEmail:string
-
-)=>{
-
-    return noticeMock.filter(
-
-        notice=>
-
-            !noticeReadMock.some(
-
-                x=>
-
-                    x.noticeId===notice.id
-
-                    &&
-
-                    x.userEmail===userEmail
-
-            )
-
-    ).length;
-
-}
-
-
+};
 
 
 /**

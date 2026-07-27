@@ -1,125 +1,74 @@
 import NoticeList from "./components/NoticeList/NoticeList";
-import { useEffect, useState} from "react";
+//import { useEffect, useState} from "react";
 import { useNavigate } from "react-router-dom";
+import useNoticeList from "./hooks/useNoticeList";
+// import type {
+//     Notice,
+//     NoticeSearchRequest
+// } from "./types/notice";
 
-import type {
-    Notice,
-    NoticeSearchRequest
-} from "./types/notice";
+// import * as noticeService from "./services/noticeService";
 
-import * as noticeService from "./services/noticeService";
-
-const PAGE_SIZE = 10;
+//const PAGE_SIZE = 10;
 
 
 //화면 이동만 한다.
 export default function NoticePage() {
 
-    const navigate = useNavigate();
-
-    const [search, setSearch] =
-        useState<NoticeSearchRequest>({
-            searchType: "title",
-            keyword: "",
-            page: 1,
-            size: PAGE_SIZE
-        });
-      
-    //신규
-    const handleCreate = () => {
-        navigate("/notice/create");
-    };
-
-    //상세
-    const handleSelect = (notice: Notice) => {
-        navigate(`/notice/${notice.id}`);
-    };
-
-    const [notices, setNotices] = useState<Notice[]>([]);
 
 
-    const [totalCount, setTotalCount] = useState(0);
+const navigate = useNavigate();
 
-    const loadNotices = async () => {
+const {
 
-        const result = await noticeService.getNotices(search);
+    search,
 
-        setNotices(result.list);
+    keyword,
 
-        setTotalCount(result.totalCount);
+    notices,
 
-    };
+    totalCount,
 
-    useEffect(() => {
+    handleSearchTypeChange,
 
-        loadNotices();
+    handleKeywordChange,
 
-    }, [search]);
+    handleSearch,
 
+    handlePageChange
 
-    const handleSearchTypeChange = (
-        searchType: NoticeSearchRequest["searchType"]
-    ) => {
+} = useNoticeList();
 
-        setSearch(prev => ({
+return (
 
-            ...prev,
+    <NoticeList
 
-            searchType,
+        notices={notices}
 
-            page: 1
+        totalCount={totalCount}
 
-        }));
+        search={search}
 
-    };
+        keyword={keyword}
 
-    const handleKeywordChange = (
-        keyword: string
-    ) => {
+        onSearchTypeChange={handleSearchTypeChange}
 
-        setSearch(prev => ({
+        onKeywordChange={handleKeywordChange}
 
-            ...prev,
+        onSearch={handleSearch}
 
-            keyword,
+        onPageChange={handlePageChange}
 
-            page: 1
+        onCreate={() => navigate("/notice/create")}
 
-        }));
+        onSelect={(notice)=>
 
-    };
+            navigate(`/notice/${notice.id}`)
 
-    const handleSearch = () => {
-        loadNotices();
-    };
+        }
 
-    return (
+    />
 
-            <div className="col-span-5">
-
-              <NoticeList
-
-                notices={notices}
-
-                totalCount={totalCount}
-
-                search={search}
-
-                onSearchTypeChange={handleSearchTypeChange}
-
-                onKeywordChange={handleKeywordChange}
-
-                onSearch={handleSearch}
-
-                onCreate={handleCreate}
-
-                onSelect={handleSelect}
-
-            />
-
-            </div>
-
-
-    );
+);
 
 }

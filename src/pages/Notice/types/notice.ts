@@ -73,6 +73,13 @@ export interface NoticeRead{
 
 }
 
+export const NOTICE_MODE = {
+    CREATE: "create",
+    DETAIL: "detail"
+} as const;
+export type NoticeMode =
+    typeof NOTICE_MODE[keyof typeof NOTICE_MODE];
+
 // 검색
 export interface NoticeSearchRequest {
 
@@ -95,11 +102,11 @@ export interface NoticeListResponse {
 
     list: Notice[];
 
-    total: number;
+    totalCount: number;
 
-    page: number;
+    page?: number;
 
-    size: number;
+    size?: number;
 
 }
 // 등록 ← 등록 API에서만 사용

@@ -1,5 +1,7 @@
 import { Bell } from "lucide-react";
 import Dropdown from "@/components/Common/Dropdown";
+
+import useHeaderNotice from "@/pages/Notice/hooks/useHeaderNotice";
 //import {useState} from "react";
 
 const notifications = [
@@ -19,11 +21,21 @@ const notifications = [
         read: false
     }
 ];
-function HeaderNotification() {
-//const [open, setOpen] = useState(false);
-const unreadCount = notifications.filter(
-    item => !item.read
-).length;
+const HeaderNotification=()=> {
+
+
+    const {
+
+        unreadCount,
+
+        refresh,
+
+        notifications
+
+    } = useHeaderNotice();
+
+
+
     return (
  <Dropdown
             trigger={
