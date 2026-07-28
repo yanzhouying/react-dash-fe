@@ -40,7 +40,7 @@ export const noticeMock: Notice[] =
 
         (_, index) => {
 
-            const id = index + 1;
+            const id = index + 1 ;
 
             return {
 
@@ -50,7 +50,7 @@ export const noticeMock: Notice[] =
 
                 content: `${id}번째 공지 내용입니다.`,
 
-                writer: "admin@test.com",
+                writer: `usr${id}`,
 
                 writerName: "관리자",
 

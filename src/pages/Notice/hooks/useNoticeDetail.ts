@@ -1,9 +1,18 @@
+/**
+ * Detail 화면 전용
+ * 공지조회
+    조회수 증가
+    읽음처리
+    Header Badge 갱신
+ */
 import { useEffect } from "react";
 
 import { useAuthStore } from "@/auth/store/authStore";
 
-import {
+import {useNoticeStore} from "@/stores/noticeStore";
 
+import {
+    
     markAsRead
 
 } from "../services/noticeReadService";
@@ -34,6 +43,10 @@ const useNoticeDetail = (
 
 ) => {
 
+    const removeNotification = useNoticeStore(
+        state => state.removeNotification
+    );
+
     const user =
 
         useAuthStore(
@@ -44,30 +57,20 @@ const useNoticeDetail = (
 
     useEffect(() => {
 
-        if (
-
-            mode !== NOTICE_MODE.DETAIL
-
-        ) {
+        if ( mode !== NOTICE_MODE.DETAIL) {
 
             return;
 
         }
 
-        if (
-
-            !noticeId ||
-
-            !user
-
-        ) {
+        if ( !noticeId ||!user) {
 
             return;
 
         }
 
         const execute = async () => {
-
+            //조회수증가
             await increaseViewCount(
 
                 noticeId,
@@ -76,7 +79,8 @@ const useNoticeDetail = (
 
             );
 
-            await markAsRead(
+            //읽음처리:알림감소
+            markAsRead(
 
                 noticeId,
 
@@ -84,18 +88,18 @@ const useNoticeDetail = (
 
             );
 
+        //목록제거, Badge감소
+        removeNotification(noticeId);
+          
+
         };
 
         execute();
 
     }, [
-
         mode,
-
         noticeId,
-
         user
-
     ]);
 
 };

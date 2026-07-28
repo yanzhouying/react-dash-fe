@@ -1,73 +1,61 @@
-/**
- * Notice 전역 상태 Store
- *
- * 관리 대상:
- * - 읽지 않은 공지 개수
- *
- * 주의:
- * 공지 목록 데이터는 TanStack Query 사용
- * 여기서는 화면 표시용 상태만 관리
- */
-
-
 import { create } from "zustand";
 
+import type { Notice } from "@/pages/Notice/types/notice";
 
 interface NoticeStore {
 
+    notifications: Notice[];
 
-  /**
-   * 읽지 않은 공지 개수
-   */
-  unreadCount:number;
+    unreadCount: number;
 
+    setNotifications: (
 
+        list: Notice[]
 
-  /**
-   * 개수 변경
-   */
-  setUnreadCount:
-    (count:number)=>void;
+    ) => void;
 
+    removeNotification: (
 
+        noticeId: number
 
-  /**
-   * 읽음 처리 후 감소
-   */
-  decreaseUnread:
-    ()=>void;
-
+    ) => void;
 
 }
 
+export const useNoticeStore = create<NoticeStore>((set) => ({
 
-// const count =
-// useNoticeStore(
-//  state=>state.unreadCount
-// );
-export const useNoticeStore = create<NoticeStore>((set)=>({
+    notifications: [],
 
+    unreadCount: 0,
 
-  unreadCount:0,
+    setNotifications: (list) =>
 
+        set({
 
+            notifications: list,
 
-  setUnreadCount:(count)=>
-    set({
-      unreadCount:count
-    }),
+            unreadCount: list.length
 
+        }),
 
+    removeNotification: (noticeId) =>
 
-  decreaseUnread:()=>
-    set((state)=>({
+        set((state) => {
 
-      unreadCount:
-        Math.max(
-          0,
-          state.unreadCount-1
-        )
+            const notifications = state.notifications.filter(
 
-    })),
+                x => x.id !== noticeId
+
+            );
+
+            return {
+
+                notifications,
+
+                unreadCount: notifications.length
+
+            };
+
+        })
 
 }));

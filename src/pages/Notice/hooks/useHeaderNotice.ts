@@ -5,13 +5,14 @@
  */
 
 
- import { useCallback, useEffect, useState } from "react";
+ import { useCallback, useEffect } from "react";
 
 import { useAuthStore } from "@/auth/store/authStore";
 
-import { getUnreadCount,getTopNotices } from "../services/noticeReadService";
+import {useNoticeStore} from "@/stores/noticeStore";
 
-import { type Notice} from "../types/notice";
+import { getUnreadNotices } from "../services/noticeReadService";
+
 
 /**
  * Header 공지 알림
@@ -29,43 +30,43 @@ const useHeaderNotice = () => {
         state => state.user
 
     );
-    const [notifications, setNotifications] = useState<Notice[]>([]);
-    /** 읽지 않은 공지 개수 */
-    const [unreadCount, setUnreadCount] =  useState(0);
 
-    //     const [notifications, setNotifications] =    useState<Notice[]>([]);
-    // const topNotices = getTopNotices();
-    // setNotifications(topNotices);
+    const notifications = useNoticeStore(
+    state => state.notifications
+    );
+    /** 읽지 않은 공지 개수 : zustand 사용 */
+    const unreadCount = useNoticeStore(
+        state => state.unreadCount
+    );
+
+    const setNotifications = useNoticeStore(
+        state => state.setNotifications
+    );
+
+
 
     /**
      * 읽지 않은 공지 개수 조회
      */
-    const refresh = useCallback(() => {
+    const refresh = useCallback(async () => {
 
         if (!loginUser) {
 
-            setUnreadCount(0);
+            setNotifications([]);
 
             return;
 
         }
+         
+        const notices = getUnreadNotices(
 
-         const notices = getTopNotices();
-
-         setNotifications(notices);
-
-
-         const count = getUnreadCount(
             loginUser.email
+
         );
+        setNotifications(notices);
 
-        setUnreadCount(count);
-
-    }, [
-
-        loginUser
-
-    ]);
+    }, [ loginUser,
+    setNotifications]);
 
     
 
@@ -81,6 +82,10 @@ const useHeaderNotice = () => {
         refresh
 
     ]);
+
+
+
+                                                                        
 
     return {
 

@@ -1,5 +1,5 @@
 /**
- * 읽음 처리
+ * 사용자별 읽음 관리
  */
 import { loadNotices } from "./noticeService";
 import type { Notice } from "../types/notice";
@@ -23,7 +23,13 @@ const loadReads = (): NoticeRead[] => {
 
     const saved = localStorage.getItem(STORAGE_KEY);
 
-    return saved ? JSON.parse(saved) : [];
+    if (saved) {
+
+        return JSON.parse(saved);
+
+    }
+
+    return [];
 
 };
 
@@ -46,10 +52,12 @@ const saveReads = (
 
 };
 
+
+
 /**
  * 읽음 처리
  */
-export const markAsRead = async (
+export const markAsRead =  (
 
     noticeId: number,
 
@@ -119,69 +127,98 @@ export const isRead = (
 /**
  * 읽지 않은 상단공지 개수
  */
+/**
+ * 읽지 않은 상단공지 개수
+ */
 export const getUnreadCount = (
 
     userEmail: string
 
 ): number => {
 
-    const notices: Notice[] =
+    return getUnreadNotices(
 
-        loadNotices()
+        userEmail,
 
-        .filter(
-
-            x =>
-
-                x.isNotice
-
-                &&
-
-                x.isActive
-
-        );
-
-    const reads = loadReads();
-
-    return notices.filter(
-
-        notice =>
-
-            !reads.some(
-
-                x =>
-
-                    x.noticeId === notice.id
-
-                    &&
-
-                    x.userEmail === userEmail
-
-            )
+        Number.MAX_SAFE_INTEGER
 
     ).length;
 
 };
 
-export const getTopNotices =  (
+
+
+
+
+/**
+ * 공지 읽음기록 전체 삭제
+ *← 공지 1건 읽음기록 삭제
+ * 용도
+ * - 공지를 다시 활성화하면
+ *   모든 사용자가 다시 읽지 않은 상태가 된다.
+ */
+export const clearNoticeRead = (
+
+    noticeId: number
+
+) => {
+
+    const reads = loadReads()
+
+        .filter(
+
+            x => x.noticeId !== noticeId
+
+        );
+
+    saveReads(reads);
+
+};
+
+/**
+ * 읽지 않은 상단공지 목록
+ * 기준 함수로 만든다
+ * @param userEmail 
+ * @param limit 
+ * @returns 
+ */
+export const getUnreadNotices = (
+
+    userEmail: string,
 
     limit = 5
 
 ): Notice[] => {
 
+    const reads = loadReads();
+
     return loadNotices()
+     .filter(notice => {
 
-        .filter(
+        const result =
 
-            notice =>
+            notice.isNotice &&
 
-                notice.isNotice
+            notice.isActive &&
 
-                &&
+            notice.writer !== userEmail &&
 
-                notice.isActive
+            !reads.some(
 
-        )
+                read =>
+
+                    read.noticeId === notice.id &&
+
+                    read.userEmail === userEmail
+
+            );
+
+       
+
+        return result;
+
+    })
+
 
         .sort(
 
@@ -194,5 +231,4 @@ export const getTopNotices =  (
         .slice(0, limit);
 
 };
-
 

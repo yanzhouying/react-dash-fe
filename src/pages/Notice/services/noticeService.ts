@@ -1,11 +1,18 @@
 /**
  * 공지 자체만 관리 
  * 공지 CRUD
+ * 공지 데이터 관리
+ * 데이터를 저장하는 역할
+ * createNotice()
+    updateNotice()
+    deleteNotice()
+    getNotice()
+    getNotices()
  */
 import { useAuthStore } from "@/auth/store/authStore";
 
 import { noticeMock} from "../mock/noticeMock";
-//import { noticeReadMock} from "../mock/noticeReadMock";
+import { clearNoticeRead } from "./noticeReadService";
 import type {
 
     Notice,
@@ -271,13 +278,19 @@ export const createNotice = async (
 };
 
 
-//수정
+/***
+ * 공지 수정 저장
+ * 다시 활성 시 읽음기록 삭제
+ */
 export const updateNotice = async (
 
     request: NoticeUpdateRequest
 
 )=>{
+const loginUser = useAuthStore.getState().user;
 
+  
+       
     const notices = loadNotices();
 
 
@@ -293,13 +306,17 @@ export const updateNotice = async (
 
     }
 
+    const before = notices[index];//기존값
+    const after = request;//새값
     notices[index] = {
 
         // 기존 데이터 유지
-        ...notices[index],
+        ...before,
 
         // 수정한 값만 덮어쓰기
-        ...request,
+        ...after,
+        
+        writer: loginUser!.email,
 
         // 수정일 변경
         updatedAt: new Date().toISOString()
@@ -308,8 +325,23 @@ export const updateNotice = async (
 
     saveNotices(notices);
 
+    //공지가 다시 활성화되었다는 확정된결과를 전제로 동작한다.
+    if (shouldResetReadHistory(before, request)) {
+        clearNoticeRead(after.id);
+
+    }
+    
+
+    
+
 
 };
+
+
+
+
+
+
 //삭제
 export const deleteNotice = async (
 
@@ -329,13 +361,12 @@ export const deleteNotice = async (
     saveNotices(notices);
 
 };
-
-
-export const getTopNotices = async (
+//상단공지읽음
+export const getTopNotices =  async(
 
     limit = 5
 
-): Promise<Notice[]> => {
+): Promise< Notice[]> => {
 
     return loadNotices()
 
@@ -361,8 +392,27 @@ export const getTopNotices = async (
 
         .slice(0, limit);
 
-};
+ };
+//읽음기록 삭제 여부조건
+const shouldResetReadHistory = (
 
+    before: Notice,
+
+    after: NoticeUpdateRequest
+
+) => {
+
+    return (
+
+        before.isNotice !== after.isNotice
+
+        ||
+
+        before.isActive !== after.isActive
+
+    );
+
+};
 
 /**
  * 추후 Rest Api 만 호출

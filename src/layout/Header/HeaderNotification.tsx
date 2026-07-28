@@ -1,26 +1,27 @@
 import { Bell } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import Dropdown from "@/components/Common/Dropdown";
 
 import useHeaderNotice from "@/pages/Notice/hooks/useHeaderNotice";
 //import {useState} from "react";
 
-const notifications = [
-    {
-        id: 1,
-        title: "신규 회원이 가입했습니다.",
-        read: false
-    },
-    {
-        id: 2,
-        title: "공지사항이 등록되었습니다.",
-        read: true
-    },
-    {
-        id: 3,
-        title: "배치 작업이 완료되었습니다.",
-        read: false
-    }
-];
+// const notifications = [
+//     {
+//         id: 1,
+//         title: "신규 회원이 가입했습니다.",
+//         read: false
+//     },
+//     {
+//         id: 2,
+//         title: "공지사항이 등록되었습니다.",
+//         read: true
+//     },
+//     {
+//         id: 3,
+//         title: "배치 작업이 완료되었습니다.",
+//         read: false
+//     }
+// ];
 const HeaderNotification=()=> {
 
 
@@ -33,7 +34,7 @@ const HeaderNotification=()=> {
         notifications
 
     } = useHeaderNotice();
-
+    const navigate = useNavigate();
 
 
     return (
@@ -102,21 +103,31 @@ const HeaderNotification=()=> {
 
     {notifications.map(item => (
 
-        <div
-            key={item.id}
-            className={`
-                px-4
-                py-3
-                border-b
-                cursor-pointer
-                hover:bg-slate-50
-                ${
-                    !item.read
-                        ? "bg-blue-50"
-                        : ""
-                }
-            `}
-        >
+            <div
+                key={item.id}
+                onClick={() => {
+
+                    navigate(
+
+                        `/notice/${item.id}`
+
+                    );
+
+                }}
+
+                className={`
+                    px-4
+                    py-3
+                    border-b
+                    cursor-pointer
+                    hover:bg-slate-50
+                    ${
+                        !item.isActive
+                            ? "bg-blue-50"
+                            : ""
+                    }
+                `}
+            >
 
             {item.title}
 
