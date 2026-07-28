@@ -1,8 +1,8 @@
 /**
  * 공지 자체만 관리 
- * 공지 CRUD
+ * 공지 CRUD 담당
  * 공지 데이터 관리
- * 데이터를 저장하는 역할
+ * 
  * createNotice()
     updateNotice()
     deleteNotice()

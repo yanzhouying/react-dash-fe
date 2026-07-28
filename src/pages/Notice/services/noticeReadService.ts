@@ -1,5 +1,9 @@
 /**
  * 사용자별 읽음 관리
+ * 읽음 처리
+    읽음 여부
+    읽지 않은 공지 조회
+    읽음기록 삭제
  */
 import { loadNotices } from "./noticeService";
 import type { Notice } from "../types/notice";

@@ -1,9 +1,9 @@
 /**
- * Detail 화면 전용
+ * 공지 상세 화면
  * 공지조회
     조회수 증가
-    읽음처리
-    Header Badge 갱신
+    읽음 처리
+    Header 알림 제거
  */
 import { useEffect } from "react";
 
