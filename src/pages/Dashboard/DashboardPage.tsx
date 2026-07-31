@@ -1,3 +1,6 @@
+/**
+ * 
+ */
 
 import { useSearchStore} from "../../stores/searchStore";
 

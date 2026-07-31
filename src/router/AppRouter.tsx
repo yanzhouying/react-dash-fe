@@ -11,9 +11,9 @@ import PrivateRoute from "./PrivateRoute";
 
 import { LoginPage } from "@/auth";
 
-import DashboardPage from "../pages/Dashboard/DashboardPage";
+import Dashboard1Page from "../pages/Dashboard1/Dashboard1Page";
 import MemberPage from "../pages/member/MemberPage";
-import ChartPage from "../pages/Chart/ChartPage";
+import ChartPage from "../pages/Dashboard2/Dashboard2Page";
 import NoticePage from "../pages/Notice/NoticePage";
 import NoticeForm from "../pages/Notice/components/NoticeForm/NoticeForm";
 import RolePage from "../pages/Setting/role/RolePage";
@@ -66,7 +66,7 @@ function AppRouter() {
 
                         index
 
-                        element={<DashboardPage />}
+                        element={<Dashboard1Page />}
 
                     />
 

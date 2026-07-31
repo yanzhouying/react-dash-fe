@@ -57,9 +57,9 @@ export const menus: MenuInfo[] = [
 
         icon: ChartColumn,
 
-        shortTitle: "통계",
+        shortTitle: "제소자",
 
-        title: "통계관리",
+        title: "교정데이터 통합분석 플랫폼",
 
         path: "/chart"
 
