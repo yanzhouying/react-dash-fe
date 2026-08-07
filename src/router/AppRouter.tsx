@@ -17,6 +17,7 @@ import ChartPage from "../pages/Dashboard2/Dashboard2Page";
 import NoticePage from "../pages/Notice/NoticePage";
 import NoticeForm from "../pages/Notice/components/NoticeForm/NoticeForm";
 import RolePage from "../pages/Setting/role/RolePage";
+import { ChatPage } from "../pages/chat/ChatPage";
 
 function AppRouter() {
 
@@ -111,6 +112,11 @@ function AppRouter() {
 
                         element={<RolePage />}
 
+                    />
+                    {/* AI 챗봇 */}
+                    <Route
+                        path="chat"
+                        element={<ChatPage />}
                     />
 
                 </Route>

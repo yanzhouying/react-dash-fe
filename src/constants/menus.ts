@@ -3,7 +3,8 @@ import {
     Users,
     ChartColumn,
     Bell,
-    Settings
+    Settings,
+    Bot
 } from "lucide-react";
 
 import type { LucideIcon } from "lucide-react";
@@ -89,6 +90,19 @@ export const menus: MenuInfo[] = [
         title: "권한설정",
 
         path:"/role"
+    },
+     {
+
+        code: "chat",
+
+        icon: Bot,
+
+        shortTitle: "챗봇",
+
+        title: "AI 챗봇",
+
+        path: "/chat"
+
     }
 
 ];

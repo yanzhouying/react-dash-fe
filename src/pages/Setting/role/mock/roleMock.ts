@@ -20,7 +20,9 @@ export const roleMock: Role[] = [
 
             "member",
 
-            "role"
+            "role",
+
+            "chat"
 
         ],
 
@@ -47,7 +49,9 @@ export const roleMock: Role[] = [
 
             "member",
 
-            "role"
+            "role",
+
+            "chat"
 
         ],
 
@@ -72,6 +76,8 @@ export const roleMock: Role[] = [
             "notice",
 
             "chart",
+
+            "chat"
 
         ],
 
